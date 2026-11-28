@@ -1,1 +1,950 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novia</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f2f2;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-weight: bold;
+}
+
+button:hover {
+  filter: brightness(0.94);
+}
+
+.topbar {
+  height: 54px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #222;
+}
+
+.search {
+  flex: 1;
+  max-width: 500px;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.top-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.top-actions button {
+  background: #eee;
+  color: #222;
+}
+
+#currency {
+  color: #218838;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+
+.sidebar {
+  width: 190px;
+  background: white;
+  border-right: 1px solid #ddd;
+  padding: 16px 10px;
+  flex-shrink: 0;
+}
+
+.nav {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #333;
+  margin-bottom: 4px;
+  padding: 13px;
+  font-size: 15px;
+}
+
+.nav.active {
+  background: #e8e8e8;
+}
+
+.nav:hover {
+  background: #f0f0f0;
+}
+
+.content {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 25px 0 14px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.game-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.game-thumb {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  color: white;
+  font-weight: bold;
+  background: #5b91d6;
+}
+
+.game-info {
+  padding: 12px;
+}
+
+.game-info h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.game-info p {
+  color: #777;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.play-btn {
+  width: 100%;
+  background: #00a2ff;
+  color: white;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+  max-width: 650px;
+}
+
+.avatar-preview {
+  width: 150px;
+  height: 180px;
+  background: #ddd;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.avatar-person {
+  width: 65px;
+  height: 100px;
+  position: relative;
+}
+
+.avatar-head {
+  width: 42px;
+  height: 42px;
+  background: #f0c7a5;
+  margin: auto;
+}
+
+.avatar-body {
+  width: 65px;
+  height: 45px;
+  background: #4e91ff;
+}
+
+.avatar-legs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.avatar-legs div {
+  width: 28px;
+  height: 28px;
+  background: #30384f;
+}
+
+.color-btn {
+  width: 35px;
+  height: 35px;
+  margin: 4px;
+  border: 2px solid white;
+  outline: 1px solid #aaa;
+  padding: 0;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+#username {
+  width: 260px;
+}
+
+#gameScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #87ceeb;
+  z-index: 20;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.game-top button {
+  pointer-events: auto;
+  background: #222d;
+  color: white;
+}
+
+.game-label {
+  background: #222d;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 5px;
+}
+
+#touchControls {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  justify-content: space-between;
+}
+
+#touchControls button {
+  background: #222b;
+  color: white;
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  font-size: 20px;
+  touch-action: none;
+}
+
+#touchJump {
+  width: 75px !important;
+  height: 75px !important;
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 62px;
+    padding: 8px 4px;
+  }
+
+  .nav {
+    text-align: center;
+    padding: 12px 2px;
+    font-size: 11px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .topbar {
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .search {
+    width: 100px;
+  }
+
+  .top-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  #touchControls {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">NOVIA</div>
+
+  <input
+    id="search"
+    class="search"
+    placeholder="Search experiences"
+  >
+
+  <div class="top-actions">
+    <button id="currency">N$ 0</button>
+    <button onclick="showPage('profile')">Profile</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <button class="nav active" onclick="showPage('home')">Home</button>
+    <button class="nav" onclick="showPage('discover')">Discover</button>
+    <button class="nav" onclick="showPage('avatar')">Avatar</button>
+    <button class="nav" onclick="showPage('profile')">Profile</button>
+    <button class="nav" onclick="showPage('currencyPage')">Novia Robux</button>
+    <button class="nav" onclick="showPage('library')">Library</button>
+  </aside>
+
+  <main class="content">
+
+    <section id="home" class="section active">
+      <h1>Home</h1>
+      <p>Welcome to Novia. Discover experiences and play.</p>
+
+      <h2>Featured Experiences</h2>
+      <div class="game-grid" id="featured"></div>
+
+      <h2>Continue Playing</h2>
+      <div class="game-grid" id="recent"></div>
+    </section>
+
+    <section id="discover" class="section">
+      <h1>Discover</h1>
+      <p>Find an experience to play.</p>
+      <div class="game-grid" id="allGames"></div>
+    </section>
+
+    <section id="avatar" class="section">
+      <h1>Avatar</h1>
+
+      <div class="panel">
+        <div class="avatar-preview">
+          <div class="avatar-person">
+            <div class="avatar-head"></div>
+            <div class="avatar-body" id="avatarBody"></div>
+            <div class="avatar-legs">
+              <div></div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Body Color</h2>
+        <button class="color-btn" style="background:#4e91ff"
+          onclick="setAvatarColor('#4e91ff')"></button>
+        <button class="color-btn" style="background:#e85d5d"
+          onclick="setAvatarColor('#e85d5d')"></button>
+        <button class="color-btn" style="background:#58bd76"
+          onclick="setAvatarColor('#58bd76')"></button>
+        <button class="color-btn" style="background:#a875e8"
+          onclick="setAvatarColor('#a875e8')"></button>
+        <button class="color-btn" style="background:#f4c542"
+          onclick="setAvatarColor('#f4c542')"></button>
+
+        <p>Your avatar color is saved in this browser.</p>
+      </div>
+    </section>
+
+    <section id="profile" class="section">
+      <h1>Profile</h1>
+
+      <div class="panel">
+        <h2 id="profileName">Novia Player</h2>
+        <p>Novia member</p>
+
+        <label for="username">Display Name</label><br><br>
+        <input id="username" maxlength="20" placeholder="Your display name">
+        <button onclick="saveUsername()">Save</button>
+
+        <h2>Statistics</h2>
+        <p>Experiences played: <span id="playedCount">0</span></p>
+        <p>Coins collected: <span id="profileCoins">0</span></p>
+      </div>
+    </section>
+
+    <section id="currencyPage" class="section">
+      <h1>Novia Robux</h1>
+
+      <div class="panel">
+        <h2>Novia Currency</h2>
+        <p>Your local demo balance:</p>
+        <h1 id="currencyBalance">N$ 0</h1>
+        <p>
+          This is a demonstration balance stored in your browser.
+          It is not real Robux and cannot be used on Roblox.
+        </p>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <h1>Library</h1>
+      <p>Experiences you have played will appear here.</p>
+      <div class="game-grid" id="libraryGames"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="gameScreen">
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="game-top">
+    <div class="game-label" id="currentGameName">Novia Plaza</div>
+    <button onclick="leaveGame()">Leave Experience</button>
+  </div>
+
+  <div id="touchControls">
+    <div>
+      <button data-key="w">↑</button><br>
+      <button data-key="a">←</button>
+      <button data-key="s">↓</button>
+      <button data-key="d">→</button>
+    </div>
+
+    <button id="touchJump" data-key=" ">JUMP</button>
+  </div>
+</div>
+
+<script>
+const experiences = [
+  {
+    id: "plaza",
+    name: "Novia Plaza",
+    description: "Hang out in the Novia world.",
+    icon: "🏙️",
+    color: "#5595d8",
+    type: "plaza"
+  },
+  {
+    id: "bricktown",
+    name: "BrickTown",
+    description: "Explore a classic blocky town.",
+    icon: "🧱",
+    color: "#d78c55",
+    type: "town"
+  },
+  {
+    id: "skyworld",
+    name: "Sky World",
+    description: "Explore floating islands.",
+    icon: "☁️",
+    color: "#8a78d6",
+    type: "sky"
+  },
+  {
+    id: "speedrun",
+    name: "Speed Run",
+    description: "Try a simple platform challenge.",
+    icon: "🏁",
+    color: "#5bbd87",
+    type: "platform"
+  }
+];
+
+let saved = JSON.parse(
+  localStorage.getItem("novia_data") || "{}"
+);
+
+saved.name = saved.name || "Novia Player";
+saved.color = saved.color || "#4e91ff";
+saved.coins = saved.coins || 0;
+saved.played = saved.played || [];
+saved.recent = saved.recent || [];
+
+function saveData() {
+  localStorage.setItem("novia_data", JSON.stringify(saved));
+}
+
+function showPage(page) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const navButtons = document.querySelectorAll(".nav");
+
+  const pages = [
+    "home", "discover", "avatar",
+    "profile", "currencyPage", "library"
+  ];
+
+  const index = pages.indexOf(page);
+
+  if (index >= 0) {
+    navButtons[index].classList.add("active");
+  }
+}
+
+window.showPage = showPage;
+
+function createCard(game) {
+  return `
+    <div class="game-card">
+      <div class="game-thumb" style="background:${game.color}">
+        ${game.icon}
+      </div>
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <p>${game.description}</p>
+        <button class="play-btn" onclick="launchGame('${game.id}')">
+          Play
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderGames() {
+  document.getElementById("featured").innerHTML =
+    experiences.slice(0, 3).map(createCard).join("");
+
+  document.getElementById("allGames").innerHTML =
+    experiences.map(createCard).join("");
+
+  renderRecent();
+  renderLibrary();
+}
+
+function renderRecent() {
+  const recent = saved.recent
+    .map(id => experiences.find(game => game.id === id))
+    .filter(Boolean);
+
+  document.getElementById("recent").innerHTML =
+    recent.length
+      ? recent.map(createCard).join("")
+      : "<p>No recent experiences yet.</p>";
+}
+
+function renderLibrary() {
+  const library = saved.played
+    .map(id => experiences.find(game => game.id === id))
+    .filter(Boolean);
+
+  document.getElementById("libraryGames").innerHTML =
+    library.length
+      ? library.map(createCard).join("")
+      : "<p>Your library is empty.</p>";
+}
+
+function updateProfile() {
+  document.getElementById("profileName").textContent = saved.name;
+  document.getElementById("username").value = saved.name;
+  document.getElementById("playedCount").textContent = saved.played.length;
+  document.getElementById("profileCoins").textContent = saved.coins;
+
+  document.getElementById("currency").textContent =
+    "N$ " + saved.coins;
+
+  document.getElementById("currencyBalance").textContent =
+    "N$ " + saved.coins;
+
+  document.getElementById("avatarBody").style.background =
+    saved.color;
+}
+
+function saveUsername() {
+  const name = document.getElementById("username").value.trim();
+
+  if (!name) {
+    alert("Enter a display name.");
+    return;
+  }
+
+  saved.name = name.slice(0, 20);
+  saveData();
+  updateProfile();
+}
+
+window.saveUsername = saveUsername;
+
+function setAvatarColor(color) {
+  saved.color = color;
+  saveData();
+  updateProfile();
+}
+
+window.setAvatarColor = setAvatarColor;
+
+// Search
+
+document.getElementById("search").addEventListener("input", event => {
+  const query = event.target.value.toLowerCase();
+
+  const filtered = experiences.filter(game =>
+    game.name.toLowerCase().includes(query)
+  );
+
+  document.getElementById("allGames").innerHTML =
+    filtered.map(createCard).join("") ||
+    "<p>No experiences found.</p>";
+
+  showPage("discover");
+});
+
+// Game canvas
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let currentExperience = null;
+let gameRunning = false;
+
+const keys = {};
+
+const player = {
+  x: 0,
+  y: 0,
+  size: 30,
+  speed: 3,
+  jump: 0,
+  jumpSpeed: 0,
+  color: "#4e91ff"
+};
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+window.addEventListener("keydown", event => {
+  keys[event.key.toLowerCase()] = true;
+
+  if (event.code === "Space") {
+    event.preventDefault();
+  }
+});
+
+window.addEventListener("keyup", event => {
+  keys[event.key.toLowerCase()] = false;
+});
+
+document.querySelectorAll("[data-key]").forEach(button => {
+  const key = button.dataset.key;
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys[key] = true;
+  });
+
+  button.addEventListener("pointerup", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointerleave", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointercancel", () => {
+    keys[key] = false;
+  });
+});
+
+function launchGame(id) {
+  currentExperience = experiences.find(game => game.id === id);
+
+  if (!currentExperience) return;
+
+  if (!saved.played.includes(id)) {
+    saved.played.push(id);
+  }
+
+  saved.recent = [
+    id,
+    ...saved.recent.filter(item => item !== id)
+  ].slice(0, 6);
+
+  saveData();
+  updateProfile();
+  renderRecent();
+  renderLibrary();
+
+  player.x = 0;
+  player.y = 0;
+  player.jump = 0;
+  player.jumpSpeed = 0;
+  player.color = saved.color;
+
+  document.getElementById("currentGameName").textContent =
+    currentExperience.name;
+
+  document.getElementById("gameScreen").style.display = "block";
+
+  gameRunning = true;
+  requestAnimationFrame(gameLoop);
+}
+
+window.launchGame = launchGame;
+
+function leaveGame() {
+  gameRunning = false;
+  document.getElementById("gameScreen").style.display = "none";
+}
+
+window.leaveGame = leaveGame;
+
+function drawWorld() {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = currentExperience.color;
+  ctx.fillRect(0, 0, w, h);
+
+  const cameraX = player.x;
+  const cameraY = player.y;
+
+  // Ground
+
+  ctx.fillStyle = "#65a94f";
+  ctx.fillRect(0, h * 0.65, w, h * 0.35);
+
+  // Grid
+
+  ctx.strokeStyle = "#ffffff22";
+  ctx.lineWidth = 1;
+
+  for (let x = -w; x < w * 2; x += 60) {
+    const screenX = x - cameraX % 60;
+
+    ctx.beginPath();
+    ctx.moveTo(screenX, h * 0.65);
+    ctx.lineTo(screenX, h);
+    ctx.stroke();
+  }
+
+  // Buildings
+
+  for (let i = 0; i < 10; i++) {
+    const buildingX =
+      ((i * 250 - cameraX * 0.5) % (w + 300) + (w + 300)) %
+      (w + 300) - 150;
+
+    const buildingHeight = 100 + (i % 4) * 35;
+
+    ctx.fillStyle = i % 2 ? "#b8c5d6" : "#d8d8d8";
+
+    ctx.fillRect(
+      buildingX,
+      h * 0.65 - buildingHeight,
+      100,
+      buildingHeight
+    );
+
+    ctx.fillStyle = "#7db8e8";
+
+    for (let row = 0; row < 3; row++) {
+      ctx.fillRect(
+        buildingX + 15,
+        h * 0.65 - buildingHeight + 15 + row * 25,
+        20,
+        15
+      );
+
+      ctx.fillRect(
+        buildingX + 55,
+        h * 0.65 - buildingHeight + 15 + row * 25,
+        20,
+        15
+      );
+    }
+  }
+
+  // Other local characters
+
+  for (let i = 0; i < 5; i++) {
+    const npcX =
+      ((i * 180 - cameraX * 0.7) % (w + 100) + (w + 100)) %
+      (w + 100) - 50;
+
+    drawCharacter(
+      npcX,
+      h * 0.65 - 30,
+      ["#e85d5d", "#a875e8", "#f4c542", "#58bd76", "#4e91ff"][i],
+      "Player" + (i + 1)
+    );
+  }
+
+  // Player
+
+  drawCharacter(
+    w / 2,
+    h * 0.65 - 30 - player.jump,
+    player.color,
+    saved.name
+  );
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "center";
+
+  ctx.fillText(
+    currentExperience.name,
+    w / 2,
+    80
+  );
+
+  ctx.font = "14px Arial";
+
+  ctx.fillText(
+    "Use WASD or arrow keys to move",
+    w / 2,
+    105
+  );
+}
+
+function drawCharacter(x, y, color, name) {
+  ctx.fillStyle = "#f0c7a5";
+  ctx.fillRect(x - 12, y - 45, 24, 24);
+
+  ctx.fillStyle = color;
+  ctx.fillRect(x - 17, y - 21, 34, 30);
+
+  ctx.fillStyle = "#30384f";
+  ctx.fillRect(x - 15, y + 9, 12, 22);
+  ctx.fillRect(x + 3, y + 9, 12, 22);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "12px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(name, x, y - 52);
+}
+
+function gameLoop() {
+  if (!gameRunning) return;
+
+  const speed = player.speed;
+
+  if (keys["a"] || keys["arrowleft"]) {
+    player.x -= speed;
+  }
+
+  if (keys["d"] || keys["arrowright"]) {
+    player.x += speed;
+  }
+
+  if (keys["w"] || keys["arrowup"]) {
+    player.y -= speed;
+  }
+
+  if (keys["s"] || keys["arrowdown"]) {
+    player.y += speed;
+  }
+
+  if ((keys[" "] || keys["space"]) && player.jump === 0) {
+    player.jumpSpeed = 12;
+  }
+
+  if (player.jump > 0 || player.jumpSpeed > 0) {
+    player.jump += player.jumpSpeed;
+    player.jumpSpeed -= 0.6;
+
+    if (player.jump <= 0) {
+      player.jump = 0;
+      player.jumpSpeed = 0;
+    }
+  }
+
+  drawWorld();
+
+  requestAnimationFrame(gameLoop);
+}
+
+// Start
+
+renderGames();
+updateProfile();
+</script>
+
+</body>
+</html>
+
