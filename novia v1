@@ -1,1 +1,243 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novia - Roblox 2021</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f4f5;
+  color: #393b3d;
+}
+
+.navbar {
+  height: 50px;
+  background: #dee1e3;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 25px;
+  border-bottom: 1px solid #c8cbcd;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.navbar a {
+  color: #393b3d;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+}
+
+.balance {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.robux {
+  font-size: 24px;
+  font-weight: bold;
+  color: #393b3d;
+}
+
+.robux-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #00b06b;
+  color: white;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-right: 8px;
+  transform: rotate(45deg);
+}
+
+.robux-icon span {
+  transform: rotate(-45deg);
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.game {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 125px;
+  background: #c8d7e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.game-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.game-info {
+  font-size: 12px;
+  color: #777;
+  margin-top: 6px;
+}
+
+.play {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: #00a2ff;
+  color: white;
+  border: none;
+  padding: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: #0088dc;
+}
+
+.footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">NOVIA</div>
+  <a href="#">Discover</a>
+  <a href="#">Avatar</a>
+  <a href="#">Catalog</a>
+  <a href="#">Profile</a>
+</header>
+
+<main class="container">
+
+  <h2>Home</h2>
+
+  <section class="balance">
+    <div>
+      <strong>Robux</strong>
+      <div style="font-size:12px;color:#777;margin-top:5px">
+        Novia demo balance
+      </div>
+    </div>
+
+    <div class="robux">
+      <span class="robux-icon"><span>R</span></span>
+      <span id="robux">0</span>
+    </div>
+  </section>
+
+  <h2>Featured Games</h2>
+
+  <section class="games">
+
+    <div class="game">
+      <div class="thumbnail">🏙️</div>
+      <div class="game-title">Brookhaven RP</div>
+      <div class="game-info">Roleplay</div>
+      <button class="play" onclick="showGame('Brookhaven RP')">
+        Play
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="thumbnail">🏡</div>
+      <div class="game-title">Adopt Me!</div>
+      <div class="game-info">Simulation</div>
+      <button class="play" onclick="showGame('Adopt Me!')">
+        Play
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="thumbnail">🚪</div>
+      <div class="game-title">Doors</div>
+      <div class="game-info">Horror</div>
+      <button class="play" onclick="showGame('Doors')">
+        Play
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="thumbnail">⚔️</div>
+      <div class="game-title">BedWars</div>
+      <div class="game-info">Action</div>
+      <button class="play" onclick="showGame('BedWars')">
+        Play
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  Novia 2021 Edition<br>
+  Fan-made client interface
+</footer>
+
+<script>
+let robux = 0;
+
+setInterval(function() {
+  robux++;
+  document.getElementById("robux").textContent =
+    robux.toLocaleString();
+}, 1000);
+
+function showGame(name) {
+  alert(
+    name + "\n\nNovia game launching is not connected yet."
+  );
+}
+</script>
+
+</body>
+</html>
+
