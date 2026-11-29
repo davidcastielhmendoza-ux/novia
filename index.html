@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Novia</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMyA1MVYxM2g5bDIwIDI0VjEzaDl2MzhoLTlMMjIgMjd2MjR6IiBmaWxsPSIjMTExIi8+PHRleHQgeD0iNDkiIHk9IjE0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMSI+wq48L3RleHQ+PC9zdmc+">
 
 <style>
 * {
@@ -167,93 +168,45 @@ h2 {
   margin: 0 0 12px;
 }
 
-.play-btn {
-  width: 100%;
-  background: #00a2ff;
+.game-info button {
+  background: #1689e8;
   color: white;
 }
 
-.panel {
+.profile-card {
   background: white;
+  padding: 20px;
   border: 1px solid #ddd;
   border-radius: 6px;
-  padding: 20px;
-  max-width: 650px;
+  max-width: 500px;
 }
 
 .avatar-preview {
-  width: 150px;
-  height: 180px;
-  background: #ddd;
-  border-radius: 6px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.avatar-person {
-  width: 65px;
-  height: 100px;
-  position: relative;
-}
-
-.avatar-head {
-  width: 42px;
-  height: 42px;
-  background: #f0c7a5;
-  margin: auto;
-}
-
-.avatar-body {
-  width: 65px;
-  height: 45px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
   background: #4e91ff;
-}
-
-.avatar-legs {
-  display: flex;
-  justify-content: space-between;
-}
-
-.avatar-legs div {
-  width: 28px;
-  height: 28px;
-  background: #30384f;
-}
-
-.color-btn {
-  width: 35px;
-  height: 35px;
-  margin: 4px;
-  border: 2px solid white;
-  outline: 1px solid #aaa;
-  padding: 0;
+  margin-bottom: 15px;
 }
 
 input {
   padding: 10px;
   border: 1px solid #bbb;
   border-radius: 4px;
-  max-width: 100%;
-}
-
-#username {
-  width: 260px;
 }
 
 #gameScreen {
   display: none;
   position: fixed;
   inset: 0;
-  background: #87ceeb;
-  z-index: 20;
+  background: #222;
+  z-index: 100;
 }
 
 #gameCanvas {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
 .game-top {
@@ -344,68 +297,21 @@ input {
   }
 }
 
-.studio-menu-button {
-  display: block;
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 9px 8px;
-  background: #1689e8;
-  color: #fff;
-  border-radius: 4px;
-  font-size: 13px;
-  text-align: center;
-  font-weight: bold;
+.studio-menu-button{
+  display:block;width:100%;margin:0 0 12px;padding:9px 8px;
+  background:#1689e8;color:#fff;border-radius:4px;
+  font-size:13px;text-align:center;font-weight:bold;
 }
+.studio-menu-button:hover{background:#0877d1}
+.studio-auth-panel{max-width:430px}
+.studio-auth-panel input{width:100%;margin:6px 0 14px}
+.studio-auth-tabs{display:flex;gap:8px;border-bottom:1px solid #ddd;padding-bottom:10px}
+.studio-tab{background:#eee;color:#222;flex:1}
+.studio-tab.active{background:#1689e8;color:#fff}
+.studio-primary{background:#1689e8;color:#fff;margin:8px 6px 8px 0}
+.studio-message{min-height:20px;color:#b42318;font-size:14px}
+.studio-disclaimer{font-size:12px;color:#777;line-height:1.45;margin-top:18px}
 
-.studio-menu-button:hover {
-  background: #0877d1;
-}
-
-.studio-auth-panel {
-  max-width: 430px;
-}
-
-.studio-auth-panel input {
-  width: 100%;
-  margin: 6px 0 14px;
-}
-
-.studio-auth-tabs {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 10px;
-}
-
-.studio-tab {
-  background: #eee;
-  color: #222;
-  flex: 1;
-}
-
-.studio-tab.active {
-  background: #1689e8;
-  color: #fff;
-}
-
-.studio-primary {
-  background: #1689e8;
-  color: #fff;
-  margin: 8px 6px 8px 0;
-}
-
-.studio-message {
-  min-height: 20px;
-  color: #b42318;
-  font-size: 14px;
-}
-
-.studio-disclaimer {
-  font-size: 12px;
-  color: #777;
-  line-height: 1.45;
-  margin-top: 18px;
-}
 </style>
 </head>
 
@@ -428,379 +334,253 @@ input {
 
 <div class="layout">
 
-  <aside class="sidebar">
-    <button class="studio-menu-button" onclick="openStudioAuth()">Novia Studio</button>
-    <button class="nav active" onclick="showPage('home')">Home</button>
-    <button class="nav" onclick="showPage('discover')">Discover</button>
-    <button class="nav" onclick="showPage('avatar')">Avatar</button>
-    <button class="nav" onclick="showPage('profile')">Profile</button>
-    <button class="nav" onclick="showPage('currencyPage')">Novia Robux</button>
-    <button class="nav" onclick="showPage('library')">Library</button>
-  </aside>
+<aside class="sidebar">
 
-  <main class="content">
+<button class="studio-menu-button" onclick="openStudioAuth()">
+Novia Studio
+</button>
 
-    <section id="home" class="section active">
-      <h1>Home</h1>
-      <p>Welcome to Novia. Discover experiences and play.</p>
+<button class="nav active" onclick="showPage('home')">Home</button>
+<button class="nav" onclick="showPage('discover')">Discover</button>
+<button class="nav" onclick="showPage('avatar')">Avatar</button>
+<button class="nav" onclick="showPage('profile')">Profile</button>
+<button class="nav" onclick="showPage('robux')">Novia Robux</button>
+<button class="nav" onclick="showPage('library')">Library</button>
 
-      <h2>Featured Experiences</h2>
-      <div class="game-grid" id="featured"></div>
+</aside>
 
-      <h2>Continue Playing</h2>
-      <div class="game-grid" id="recent"></div>
-    </section>
+<main class="content">
 
-    <section id="discover" class="section">
-      <h1>Discover</h1>
-      <p>Find an experience to play.</p>
-      <div class="game-grid" id="allGames"></div>
-    </section>
+<section id="home" class="section active">
+<h1>Home</h1>
+<h2>Featured Experiences</h2>
+<div class="game-grid" id="homeGames"></div>
+</section>
 
-    <section id="avatar" class="section">
-      <h1>Avatar</h1>
+<section id="discover" class="section">
+<h1>Discover</h1>
+<div class="game-grid" id="discoverGames"></div>
+</section>
 
-      <div class="panel">
-        <div class="avatar-preview">
-          <div class="avatar-person">
-            <div class="avatar-head"></div>
-            <div class="avatar-body" id="avatarBody"></div>
-            <div class="avatar-legs">
-              <div></div>
-              <div></div>
-            </div>
-          </div>
-        </div>
+<section id="avatar" class="section">
+<h1>Avatar</h1>
+<div class="profile-card">
+<div class="avatar-preview" id="avatarPreview"></div>
+<h2>Customize your avatar</h2>
+<p>Choose your avatar color.</p>
+<input type="color" id="avatarColor" value="#4e91ff">
+<button onclick="saveAvatar()">Save Avatar</button>
+</div>
+</section>
 
-        <h2>Body Color</h2>
-        <button class="color-btn" style="background:#4e91ff"
-          onclick="setAvatarColor('#4e91ff')"></button>
-        <button class="color-btn" style="background:#e85d5d"
-          onclick="setAvatarColor('#e85d5d')"></button>
-        <button class="color-btn" style="background:#58bd76"
-          onclick="setAvatarColor('#58bd76')"></button>
-        <button class="color-btn" style="background:#a875e8"
-          onclick="setAvatarColor('#a875e8')"></button>
-        <button class="color-btn" style="background:#f4c542"
-          onclick="setAvatarColor('#f4c542')"></button>
+<section id="profile" class="section">
+<h1>Profile</h1>
+<div class="profile-card">
+<div class="avatar-preview" id="profileAvatar"></div>
+<h2 id="profileName">Player</h2>
+<p>Welcome to Novia.</p>
+<p>Novia member</p>
+</div>
+</section>
 
-        <p>Your avatar color is saved in this browser.</p>
-      </div>
-    </section>
+<section id="robux" class="section">
+<h1>Novia Robux</h1>
+<div class="profile-card">
+<h2>Novia currency</h2>
+<p>Your balance: <strong id="robuxBalance">N$ 0</strong></p>
+<p>This is demo currency for Novia.</p>
+</div>
+</section>
 
-    <section id="profile" class="section">
-      <h1>Profile</h1>
+<section id="library" class="section">
+<h1>Library</h1>
+<p>Your recently played experiences will appear here.</p>
+<div class="game-grid" id="libraryGames"></div>
+</section>
 
-      <div class="panel">
-        <h2 id="profileName">Novia Player</h2>
-        <p>Novia member</p>
+<section id="studioAuth" class="section">
+<h1>Novia Studio</h1>
+<div class="profile-card studio-auth-panel">
 
-        <label for="username">Display Name</label><br><br>
-        <input id="username" maxlength="20" placeholder="Your display name">
-        <button onclick="saveUsername()">Save</button>
+<div class="studio-auth-tabs">
+<button id="studioSignUpTab" class="studio-tab active"
+onclick="setStudioAuthMode('signup')">Sign Up</button>
+<button id="studioLoginTab" class="studio-tab"
+onclick="setStudioAuthMode('login')">Log In</button>
+</div>
 
-        <h2>Statistics</h2>
-        <p>Experiences played: <span id="playedCount">0</span></p>
-        <p>Coins collected: <span id="profileCoins">0</span></p>
-      </div>
-    </section>
+<div id="studioSignupForm">
+<h2>Create a Studio account</h2>
 
-    <section id="currencyPage" class="section">
-      <h1>Novia Robux</h1>
+<label>Username</label>
+<input id="studioSignupUsername" placeholder="Username">
 
-      <div class="panel">
-        <h2>Novia Currency</h2>
-        <p>Your local demo balance:</p>
-        <h1 id="currencyBalance">N$ 0</h1>
-        <p>
-          This is a demonstration balance stored in your browser.
-          It is not real Robux and cannot be used on Roblox.
-        </p>
-      </div>
-    </section>
+<label>Password</label>
+<input id="studioSignupPassword" type="password" placeholder="Password">
 
-    <section id="library" class="section">
-      <h1>Library</h1>
-      <p>Experiences you have played will appear here.</p>
-      <div class="game-grid" id="libraryGames"></div>
-    </section>
+<label>Confirm password</label>
+<input id="studioSignupConfirm" type="password" placeholder="Confirm password">
 
-    <section id="studioAuth" class="section">
-      <h1>Novia Studio</h1>
-      <div class="panel studio-auth-panel">
-        <div class="studio-auth-tabs">
-          <button id="studioSignUpTab" class="studio-tab active" onclick="setStudioAuthMode('signup')">Sign Up</button>
-          <button id="studioLoginTab" class="studio-tab" onclick="setStudioAuthMode('login')">Log In</button>
-        </div>
+<button class="studio-primary" onclick="studioSignUp()">Create Account</button>
+</div>
 
-        <div id="studioSignupForm">
-          <h2>Create a Studio Account</h2>
-          <p>Create an account to access Novia Studio and make experiences.</p>
-          <label for="studioSignupUsername">Username</label><br>
-          <input id="studioSignupUsername" maxlength="20" autocomplete="username" placeholder="Choose a username"><br>
-          <label for="studioSignupPassword">Password</label><br>
-          <input id="studioSignupPassword" type="password" autocomplete="new-password" placeholder="Create a password"><br>
-          <label for="studioSignupConfirm">Confirm password</label><br>
-          <input id="studioSignupConfirm" type="password" autocomplete="new-password" placeholder="Enter password again"><br>
-          <button class="studio-primary" onclick="studioSignUp()">Create Studio Account</button>
-        </div>
+<div id="studioLoginForm" hidden>
+<h2>Log in to Studio</h2>
 
-        <div id="studioLoginForm" hidden>
-          <h2>Log In to Novia Studio</h2>
-          <p>Already have a Studio account? Log in here.</p>
-          <label for="studioLoginUsername">Username</label><br>
-          <input id="studioLoginUsername" maxlength="20" autocomplete="username" placeholder="Your Studio username"><br>
-          <label for="studioLoginPassword">Password</label><br>
-          <input id="studioLoginPassword" type="password" autocomplete="current-password" placeholder="Your password"><br>
-          <button class="studio-primary" onclick="studioLogIn()">Log In</button>
-        </div>
-        <p id="studioAuthMessage" class="studio-message" aria-live="polite"></p>
-        <p class="studio-disclaimer">This version stores Studio accounts only in this browser. Accounts will not sync across devices until Novia has an online server.</p>
-      </div>
-    </section>
+<label>Username</label>
+<input id="studioLoginUsername" placeholder="Username">
 
-    <section id="studioHome" class="section">
-      <h1>Novia Studio</h1>
-      <div class="panel">
-        <h2 id="studioWelcome">Welcome to Novia Studio</h2>
-        <p>You are signed in to your Studio account.</p>
-        <button class="studio-primary" onclick="showPage('studioEditor')">Create a Game</button>
-        <button onclick="studioLogOut()">Log Out</button>
-      </div>
-    </section>
+<label>Password</label>
+<input id="studioLoginPassword" type="password" placeholder="Password">
 
-    <section id="studioEditor" class="section">
-      <h1>Novia Studio</h1>
-      <div class="panel">
-        <h2>Game Creator</h2>
-        <p>Your Studio account is ready. The game editor will be added here.</p>
-        <button onclick="showPage('studioHome')">Back to Studio</button>
-      </div>
-    </section>
+<button class="studio-primary" onclick="studioLogIn()">Log In</button>
+</div>
 
-  </main>
+<p id="studioAuthMessage" class="studio-message"></p>
+
+<p class="studio-disclaimer">
+Studio accounts currently save in this browser only. They do not sync between devices.
+</p>
+
+</div>
+</section>
+
+<section id="studioHome" class="section">
+<h1>Novia Studio</h1>
+<div class="profile-card">
+<h2 id="studioWelcome">Welcome!</h2>
+<p>Your Studio account is ready.</p>
+<p>The game editor and publishing system are not implemented yet.</p>
+<button class="studio-primary" onclick="studioLogOut()">Log Out</button>
+</div>
+</section>
+
+</main>
 </div>
 
 <div id="gameScreen">
-  <canvas id="gameCanvas"></canvas>
+<div class="game-top">
+<button onclick="leaveGame()">Exit</button>
+<div class="game-label" id="currentGameName">Game</div>
+</div>
 
-  <div class="game-top">
-    <div class="game-label" id="currentGameName">Novia Plaza</div>
-    <button onclick="leaveGame()">Leave Experience</button>
-  </div>
+<canvas id="gameCanvas"></canvas>
 
-  <div id="touchControls">
-    <div>
-      <button data-key="w">↑</button><br>
-      <button data-key="a">←</button>
-      <button data-key="s">↓</button>
-      <button data-key="d">→</button>
-    </div>
-
-    <button id="touchJump" data-key=" ">JUMP</button>
-  </div>
+<div id="touchControls">
+<div>
+<button id="touchLeft">←</button>
+<button id="touchRight">→</button>
+</div>
+<button id="touchJump">↑</button>
+</div>
 </div>
 
 <script>
-const experiences = [
+const games = [
   {
-    id: "plaza",
     name: "Novia Plaza",
-    description: "Hang out in the Novia world.",
+    description: "Explore the Novia world.",
     icon: "🏙️",
-    color: "#5595d8",
-    type: "plaza"
+    color: "#5b91d6"
   },
   {
-    id: "bricktown",
     name: "BrickTown",
-    description: "Explore a classic blocky town.",
+    description: "Visit a blocky town.",
     icon: "🧱",
-    color: "#d78c55",
-    type: "town"
+    color: "#d18a48"
   },
   {
-    id: "skyworld",
     name: "Sky World",
-    description: "Explore floating islands.",
+    description: "Explore the floating islands.",
     icon: "☁️",
-    color: "#8a78d6",
-    type: "sky"
+    color: "#58a8dc"
   },
   {
-    id: "speedrun",
     name: "Speed Run",
-    description: "Try a simple platform challenge.",
-    icon: "🏁",
-    color: "#5bbd87",
-    type: "platform"
+    description: "Try a simple running challenge.",
+    icon: "🏃",
+    color: "#6bbd75"
   }
 ];
 
-let saved = JSON.parse(
-  localStorage.getItem("novia_data") || "{}"
-);
+let saved = JSON.parse(localStorage.getItem("novia_profile") || "{}");
 
-saved.name = saved.name || "Novia Player";
-saved.color = saved.color || "#4e91ff";
-saved.coins = saved.coins || 0;
-saved.played = saved.played || [];
-saved.recent = saved.recent || [];
+if (!saved.name) saved.name = "Player";
+if (!saved.color) saved.color = "#4e91ff";
 
-function saveData() {
-  localStorage.setItem("novia_data", JSON.stringify(saved));
-}
+let studioSession = localStorage.getItem("novia_studio_session") || "";
+let studioAuthMode = "signup";
+let currentExperience = null;
+let gameRunning = false;
 
 function showPage(page) {
   document.querySelectorAll(".section").forEach(section => {
     section.classList.remove("active");
   });
 
-  document.getElementById(page).classList.add("active");
+  const target = document.getElementById(page);
+  if (target) target.classList.add("active");
 
   document.querySelectorAll(".nav").forEach(button => {
     button.classList.remove("active");
   });
-
-  const navButtons = document.querySelectorAll(".nav");
-
-  const pages = [
-    "home", "discover", "avatar",
-    "profile", "currencyPage", "library"
-  ];
-
-  const index = pages.indexOf(page);
-
-  if (index >= 0) {
-    navButtons[index].classList.add("active");
-  }
-}
-
-window.showPage = showPage;
-
-function createCard(game) {
-  return `
-    <div class="game-card">
-      <div class="game-thumb" style="background:${game.color}">
-        ${game.icon}
-      </div>
-      <div class="game-info">
-        <h3>${game.name}</h3>
-        <p>${game.description}</p>
-        <button class="play-btn" onclick="launchGame('${game.id}')">
-          Play
-        </button>
-      </div>
-    </div>
-  `;
 }
 
 function renderGames() {
-  document.getElementById("featured").innerHTML =
-    experiences.slice(0, 3).map(createCard).join("");
+  const containers = [
+    document.getElementById("homeGames"),
+    document.getElementById("discoverGames")
+  ];
 
-  document.getElementById("allGames").innerHTML =
-    experiences.map(createCard).join("");
+  containers.forEach(container => {
+    if (!container) return;
+    container.innerHTML = "";
 
-  renderRecent();
-  renderLibrary();
-}
+    games.forEach(game => {
+      const card = document.createElement("div");
+      card.className = "game-card";
 
-function renderRecent() {
-  const recent = saved.recent
-    .map(id => experiences.find(game => game.id === id))
-    .filter(Boolean);
+      card.innerHTML = `
+        <div class="game-thumb" style="background:${game.color}">
+          ${game.icon}
+        </div>
+        <div class="game-info">
+          <h3>${game.name}</h3>
+          <p>${game.description}</p>
+          <button>Play</button>
+        </div>
+      `;
 
-  document.getElementById("recent").innerHTML =
-    recent.length
-      ? recent.map(createCard).join("")
-      : "<p>No recent experiences yet.</p>";
-}
-
-function renderLibrary() {
-  const library = saved.played
-    .map(id => experiences.find(game => game.id === id))
-    .filter(Boolean);
-
-  document.getElementById("libraryGames").innerHTML =
-    library.length
-      ? library.map(createCard).join("")
-      : "<p>Your library is empty.</p>";
+      card.querySelector("button").onclick = () => launchGame(game);
+      container.appendChild(card);
+    });
+  });
 }
 
 function updateProfile() {
   document.getElementById("profileName").textContent = saved.name;
-  document.getElementById("username").value = saved.name;
-  document.getElementById("playedCount").textContent = saved.played.length;
-  document.getElementById("profileCoins").textContent = saved.coins;
-
-  document.getElementById("currency").textContent =
-    "N$ " + saved.coins;
-
-  document.getElementById("currencyBalance").textContent =
-    "N$ " + saved.coins;
-
-  document.getElementById("avatarBody").style.background =
-    saved.color;
+  document.getElementById("avatarPreview").style.background = saved.color;
+  document.getElementById("profileAvatar").style.background = saved.color;
+  document.getElementById("avatarColor").value = saved.color;
 }
 
-function saveUsername() {
-  const name = document.getElementById("username").value.trim();
-
-  if (!name) {
-    alert("Enter a display name.");
-    return;
-  }
-
-  saved.name = name.slice(0, 20);
-  saveData();
+function saveAvatar() {
+  saved.color = document.getElementById("avatarColor").value;
+  localStorage.setItem("novia_profile", JSON.stringify(saved));
   updateProfile();
+  alert("Avatar saved!");
 }
-
-window.saveUsername = saveUsername;
-
-function setAvatarColor(color) {
-  saved.color = color;
-  saveData();
-  updateProfile();
-}
-
-window.setAvatarColor = setAvatarColor;
-
-// Search
-
-document.getElementById("search").addEventListener("input", event => {
-  const query = event.target.value.toLowerCase();
-
-  const filtered = experiences.filter(game =>
-    game.name.toLowerCase().includes(query)
-  );
-
-  document.getElementById("allGames").innerHTML =
-    filtered.map(createCard).join("") ||
-    "<p>No experiences found.</p>";
-
-  showPage("discover");
-});
-
-// Game canvas
 
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-let currentExperience = null;
-let gameRunning = false;
-
-const keys = {};
-
-const player = {
+let player = {
   x: 0,
   y: 0,
-  size: 30,
-  speed: 3,
   jump: 0,
-  jumpSpeed: 0,
-  color: "#4e91ff"
+  color: saved.color,
+  movingLeft: false,
+  movingRight: false
 };
 
 function resizeCanvas() {
@@ -811,81 +591,41 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-window.addEventListener("keydown", event => {
-  keys[event.key.toLowerCase()] = true;
-
-  if (event.code === "Space") {
-    event.preventDefault();
-  }
-});
-
-window.addEventListener("keyup", event => {
-  keys[event.key.toLowerCase()] = false;
-});
-
-document.querySelectorAll("[data-key]").forEach(button => {
-  const key = button.dataset.key;
-
-  button.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    keys[key] = true;
-  });
-
-  button.addEventListener("pointerup", () => {
-    keys[key] = false;
-  });
-
-  button.addEventListener("pointerleave", () => {
-    keys[key] = false;
-  });
-
-  button.addEventListener("pointercancel", () => {
-    keys[key] = false;
-  });
-});
-
-function launchGame(id) {
-  currentExperience = experiences.find(game => game.id === id);
-
-  if (!currentExperience) return;
-
-  if (!saved.played.includes(id)) {
-    saved.played.push(id);
-  }
-
-  saved.recent = [
-    id,
-    ...saved.recent.filter(item => item !== id)
-  ].slice(0, 6);
-
-  saveData();
-  updateProfile();
-  renderRecent();
-  renderLibrary();
+function launchGame(game) {
+  currentExperience = game;
+  document.getElementById("currentGameName").textContent = game.name;
+  document.getElementById("gameScreen").style.display = "block";
 
   player.x = 0;
   player.y = 0;
   player.jump = 0;
-  player.jumpSpeed = 0;
   player.color = saved.color;
-
-  document.getElementById("currentGameName").textContent =
-    currentExperience.name;
-
-  document.getElementById("gameScreen").style.display = "block";
 
   gameRunning = true;
   requestAnimationFrame(gameLoop);
 }
-
-window.launchGame = launchGame;
 
 function leaveGame() {
   gameRunning = false;
   document.getElementById("gameScreen").style.display = "none";
 }
 
-window.leaveGame = leaveGame;
+function drawCharacter(x, y, color, name) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x - 12, y - 25, 24, 25);
+
+  ctx.fillStyle = "#f0c8a0";
+  ctx.fillRect(x - 10, y - 45, 20, 20);
+
+  ctx.fillStyle = "#222";
+  ctx.fillRect(x - 5, y - 38, 3, 3);
+  ctx.fillRect(x + 3, y - 38, 3, 3);
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "12px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(name, x, y - 52);
+}
 
 function drawWorld() {
   const w = canvas.width;
@@ -899,12 +639,8 @@ function drawWorld() {
   const cameraX = player.x;
   const cameraY = player.y;
 
-  // Ground
-
   ctx.fillStyle = "#65a94f";
   ctx.fillRect(0, h * 0.65, w, h * 0.35);
-
-  // Grid
 
   ctx.strokeStyle = "#ffffff22";
   ctx.lineWidth = 1;
@@ -917,8 +653,6 @@ function drawWorld() {
     ctx.lineTo(screenX, h);
     ctx.stroke();
   }
-
-  // Buildings
 
   for (let i = 0; i < 10; i++) {
     const buildingX =
@@ -955,8 +689,6 @@ function drawWorld() {
     }
   }
 
-  // Other local characters
-
   for (let i = 0; i < 5; i++) {
     const npcX =
       ((i * 180 - cameraX * 0.7) % (w + 100) + (w + 100)) %
@@ -969,8 +701,6 @@ function drawWorld() {
       "Player" + (i + 1)
     );
   }
-
-  // Player
 
   drawCharacter(
     w / 2,
@@ -990,81 +720,120 @@ function drawWorld() {
   );
 
   ctx.font = "14px Arial";
-
   ctx.fillText(
-    "Use WASD or arrow keys to move",
+    "Use A/D or arrow keys to move. Space to jump.",
     w / 2,
     105
   );
 }
 
-function drawCharacter(x, y, color, name) {
-  ctx.fillStyle = "#f0c7a5";
-  ctx.fillRect(x - 12, y - 45, 24, 24);
-
-  ctx.fillStyle = color;
-  ctx.fillRect(x - 17, y - 21, 34, 30);
-
-  ctx.fillStyle = "#30384f";
-  ctx.fillRect(x - 15, y + 9, 12, 22);
-  ctx.fillRect(x + 3, y + 9, 12, 22);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "12px Arial";
-  ctx.textAlign = "center";
-  ctx.fillText(name, x, y - 52);
-}
-
 function gameLoop() {
   if (!gameRunning) return;
 
-  const speed = player.speed;
-
-  if (keys["a"] || keys["arrowleft"]) {
-    player.x -= speed;
-  }
-
-  if (keys["d"] || keys["arrowright"]) {
-    player.x += speed;
-  }
-
-  if (keys["w"] || keys["arrowup"]) {
-    player.y -= speed;
-  }
-
-  if (keys["s"] || keys["arrowdown"]) {
-    player.y += speed;
-  }
-
-  if ((keys[" "] || keys["space"]) && player.jump === 0) {
-    player.jumpSpeed = 12;
-  }
-
-  if (player.jump > 0 || player.jumpSpeed > 0) {
-    player.jump += player.jumpSpeed;
-    player.jumpSpeed -= 0.6;
-
-    if (player.jump <= 0) {
-      player.jump = 0;
-      player.jumpSpeed = 0;
-    }
-  }
+  if (player.movingLeft) player.x -= 4;
+  if (player.movingRight) player.x += 4;
 
   drawWorld();
-
   requestAnimationFrame(gameLoop);
 }
 
-// Novia Studio account flow (browser-local account storage).
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    player.movingLeft = true;
+  }
 
-let studioAuthMode = "signup";
-let studioSession = localStorage.getItem("novia_studio_session") || "";
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    player.movingRight = true;
+  }
+
+  if (event.code === "Space" && player.jump === 0) {
+    player.jump = 90;
+
+    const jumpInterval = setInterval(() => {
+      player.jump -= 5;
+
+      if (player.jump <= 0) {
+        player.jump = 0;
+        clearInterval(jumpInterval);
+      }
+    }, 30);
+  }
+});
+
+document.addEventListener("keyup", event => {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    player.movingLeft = false;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    player.movingRight = false;
+  }
+});
+
+function setupTouchButton(id, property) {
+  const button = document.getElementById(id);
+
+  button.addEventListener("touchstart", event => {
+    event.preventDefault();
+    player[property] = true;
+  });
+
+  button.addEventListener("touchend", event => {
+    event.preventDefault();
+    player[property] = false;
+  });
+
+  button.addEventListener("mousedown", () => {
+    player[property] = true;
+  });
+
+  button.addEventListener("mouseup", () => {
+    player[property] = false;
+  });
+
+  button.addEventListener("mouseleave", () => {
+    player[property] = false;
+  });
+}
+
+setupTouchButton("touchLeft", "movingLeft");
+setupTouchButton("touchRight", "movingRight");
+
+document.getElementById("touchJump").addEventListener("touchstart", event => {
+  event.preventDefault();
+
+  if (player.jump === 0) {
+    player.jump = 90;
+
+    const jumpInterval = setInterval(() => {
+      player.jump -= 5;
+
+      if (player.jump <= 0) {
+        player.jump = 0;
+        clearInterval(jumpInterval);
+      }
+    }, 30);
+  }
+});
+
+function setStudioAuthMode(mode) {
+  studioAuthMode = mode;
+
+  document.getElementById("studioSignupForm").hidden = mode !== "signup";
+  document.getElementById("studioLoginForm").hidden = mode !== "login";
+
+  document.getElementById("studioSignUpTab").classList.toggle("active", mode === "signup");
+  document.getElementById("studioLoginTab").classList.toggle("active", mode === "login");
+
+  document.getElementById("studioAuthMessage").textContent = "";
+}
 
 function openStudioAuth() {
   const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
 
   if (studioSession && accounts[studioSession]) {
     showPage("studioHome");
+
     document.getElementById("studioWelcome").textContent =
       "Welcome, " + accounts[studioSession].username + "!";
   } else {
@@ -1075,19 +844,7 @@ function openStudioAuth() {
   }
 }
 
-function setStudioAuthMode(mode) {
-  studioAuthMode = mode;
-  document.getElementById("studioSignupForm").hidden = mode !== "signup";
-  document.getElementById("studioLoginForm").hidden = mode !== "login";
-  document.getElementById("studioSignUpTab").classList.toggle("active", mode === "signup");
-  document.getElementById("studioLoginTab").classList.toggle("active", mode === "login");
-  document.getElementById("studioAuthMessage").textContent = "";
-}
-
 function studioHashPassword(password) {
-  // A browser-local hash avoids saving the password as plain text.
-  // This is not a substitute for secure server-side authentication.
-
   if (window.crypto && crypto.subtle && window.TextEncoder) {
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(password))
       .then(buffer => Array.from(new Uint8Array(buffer))
@@ -1127,11 +884,20 @@ async function studioSignUp() {
   }
 
   const passwordHash = await studioHashPassword(password);
-  accounts[key] = { username, passwordHash, createdAt: new Date().toISOString() };
+
+  accounts[key] = {
+    username,
+    passwordHash,
+    createdAt: new Date().toISOString()
+  };
+
   localStorage.setItem("novia_studio_accounts", JSON.stringify(accounts));
+
   studioSession = key;
   localStorage.setItem("novia_studio_session", key);
+
   document.getElementById("studioWelcome").textContent = "Welcome, " + username + "!";
+
   showPage("studioHome");
 }
 
@@ -1139,6 +905,7 @@ async function studioLogIn() {
   const username = document.getElementById("studioLoginUsername").value.trim();
   const password = document.getElementById("studioLoginPassword").value;
   const message = document.getElementById("studioAuthMessage");
+
   const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
   const key = username.toLowerCase();
   const account = accounts[key];
@@ -1157,13 +924,17 @@ async function studioLogIn() {
 
   studioSession = key;
   localStorage.setItem("novia_studio_session", key);
-  document.getElementById("studioWelcome").textContent = "Welcome back, " + account.username + "!";
+
+  document.getElementById("studioWelcome").textContent =
+    "Welcome back, " + account.username + "!";
+
   showPage("studioHome");
 }
 
 function studioLogOut() {
   studioSession = "";
   localStorage.removeItem("novia_studio_session");
+
   setStudioAuthMode("login");
   showPage("studioAuth");
 }
@@ -1173,8 +944,6 @@ window.setStudioAuthMode = setStudioAuthMode;
 window.studioSignUp = studioSignUp;
 window.studioLogIn = studioLogIn;
 window.studioLogOut = studioLogOut;
-
-// Start
 
 renderGames();
 updateProfile();
