@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -344,6 +343,69 @@ input {
     display: flex;
   }
 }
+
+.studio-menu-button {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 9px 8px;
+  background: #1689e8;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.studio-menu-button:hover {
+  background: #0877d1;
+}
+
+.studio-auth-panel {
+  max-width: 430px;
+}
+
+.studio-auth-panel input {
+  width: 100%;
+  margin: 6px 0 14px;
+}
+
+.studio-auth-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.studio-tab {
+  background: #eee;
+  color: #222;
+  flex: 1;
+}
+
+.studio-tab.active {
+  background: #1689e8;
+  color: #fff;
+}
+
+.studio-primary {
+  background: #1689e8;
+  color: #fff;
+  margin: 8px 6px 8px 0;
+}
+
+.studio-message {
+  min-height: 20px;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.studio-disclaimer {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.45;
+  margin-top: 18px;
+}
 </style>
 </head>
 
@@ -367,6 +429,7 @@ input {
 <div class="layout">
 
   <aside class="sidebar">
+    <button class="studio-menu-button" onclick="openStudioAuth()">Novia Studio</button>
     <button class="nav active" onclick="showPage('home')">Home</button>
     <button class="nav" onclick="showPage('discover')">Discover</button>
     <button class="nav" onclick="showPage('avatar')">Avatar</button>
@@ -460,6 +523,59 @@ input {
       <h1>Library</h1>
       <p>Experiences you have played will appear here.</p>
       <div class="game-grid" id="libraryGames"></div>
+    </section>
+
+    <section id="studioAuth" class="section">
+      <h1>Novia Studio</h1>
+      <div class="panel studio-auth-panel">
+        <div class="studio-auth-tabs">
+          <button id="studioSignUpTab" class="studio-tab active" onclick="setStudioAuthMode('signup')">Sign Up</button>
+          <button id="studioLoginTab" class="studio-tab" onclick="setStudioAuthMode('login')">Log In</button>
+        </div>
+
+        <div id="studioSignupForm">
+          <h2>Create a Studio Account</h2>
+          <p>Create an account to access Novia Studio and make experiences.</p>
+          <label for="studioSignupUsername">Username</label><br>
+          <input id="studioSignupUsername" maxlength="20" autocomplete="username" placeholder="Choose a username"><br>
+          <label for="studioSignupPassword">Password</label><br>
+          <input id="studioSignupPassword" type="password" autocomplete="new-password" placeholder="Create a password"><br>
+          <label for="studioSignupConfirm">Confirm password</label><br>
+          <input id="studioSignupConfirm" type="password" autocomplete="new-password" placeholder="Enter password again"><br>
+          <button class="studio-primary" onclick="studioSignUp()">Create Studio Account</button>
+        </div>
+
+        <div id="studioLoginForm" hidden>
+          <h2>Log In to Novia Studio</h2>
+          <p>Already have a Studio account? Log in here.</p>
+          <label for="studioLoginUsername">Username</label><br>
+          <input id="studioLoginUsername" maxlength="20" autocomplete="username" placeholder="Your Studio username"><br>
+          <label for="studioLoginPassword">Password</label><br>
+          <input id="studioLoginPassword" type="password" autocomplete="current-password" placeholder="Your password"><br>
+          <button class="studio-primary" onclick="studioLogIn()">Log In</button>
+        </div>
+        <p id="studioAuthMessage" class="studio-message" aria-live="polite"></p>
+        <p class="studio-disclaimer">This version stores Studio accounts only in this browser. Accounts will not sync across devices until Novia has an online server.</p>
+      </div>
+    </section>
+
+    <section id="studioHome" class="section">
+      <h1>Novia Studio</h1>
+      <div class="panel">
+        <h2 id="studioWelcome">Welcome to Novia Studio</h2>
+        <p>You are signed in to your Studio account.</p>
+        <button class="studio-primary" onclick="showPage('studioEditor')">Create a Game</button>
+        <button onclick="studioLogOut()">Log Out</button>
+      </div>
+    </section>
+
+    <section id="studioEditor" class="section">
+      <h1>Novia Studio</h1>
+      <div class="panel">
+        <h2>Game Creator</h2>
+        <p>Your Studio account is ready. The game editor will be added here.</p>
+        <button onclick="showPage('studioHome')">Back to Studio</button>
+      </div>
     </section>
 
   </main>
@@ -939,6 +1055,125 @@ function gameLoop() {
   requestAnimationFrame(gameLoop);
 }
 
+// Novia Studio account flow (browser-local account storage).
+
+let studioAuthMode = "signup";
+let studioSession = localStorage.getItem("novia_studio_session") || "";
+
+function openStudioAuth() {
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+
+  if (studioSession && accounts[studioSession]) {
+    showPage("studioHome");
+    document.getElementById("studioWelcome").textContent =
+      "Welcome, " + accounts[studioSession].username + "!";
+  } else {
+    studioSession = "";
+    localStorage.removeItem("novia_studio_session");
+    setStudioAuthMode("signup");
+    showPage("studioAuth");
+  }
+}
+
+function setStudioAuthMode(mode) {
+  studioAuthMode = mode;
+  document.getElementById("studioSignupForm").hidden = mode !== "signup";
+  document.getElementById("studioLoginForm").hidden = mode !== "login";
+  document.getElementById("studioSignUpTab").classList.toggle("active", mode === "signup");
+  document.getElementById("studioLoginTab").classList.toggle("active", mode === "login");
+  document.getElementById("studioAuthMessage").textContent = "";
+}
+
+function studioHashPassword(password) {
+  // A browser-local hash avoids saving the password as plain text.
+  // This is not a substitute for secure server-side authentication.
+
+  if (window.crypto && crypto.subtle && window.TextEncoder) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(password))
+      .then(buffer => Array.from(new Uint8Array(buffer))
+        .map(byte => byte.toString(16).padStart(2, "0")).join(""));
+  }
+
+  return Promise.resolve("local-" + btoa(unescape(encodeURIComponent(password))));
+}
+
+async function studioSignUp() {
+  const username = document.getElementById("studioSignupUsername").value.trim();
+  const password = document.getElementById("studioSignupPassword").value;
+  const confirm = document.getElementById("studioSignupConfirm").value;
+  const message = document.getElementById("studioAuthMessage");
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    message.textContent = "Username must be 3–20 characters and use only letters, numbers, or underscores.";
+    return;
+  }
+
+  if (password.length < 8) {
+    message.textContent = "Please use a password with at least 8 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    message.textContent = "The passwords do not match.";
+    return;
+  }
+
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+  const key = username.toLowerCase();
+
+  if (accounts[key]) {
+    message.textContent = "That username already has a Studio account. Please log in.";
+    return;
+  }
+
+  const passwordHash = await studioHashPassword(password);
+  accounts[key] = { username, passwordHash, createdAt: new Date().toISOString() };
+  localStorage.setItem("novia_studio_accounts", JSON.stringify(accounts));
+  studioSession = key;
+  localStorage.setItem("novia_studio_session", key);
+  document.getElementById("studioWelcome").textContent = "Welcome, " + username + "!";
+  showPage("studioHome");
+}
+
+async function studioLogIn() {
+  const username = document.getElementById("studioLoginUsername").value.trim();
+  const password = document.getElementById("studioLoginPassword").value;
+  const message = document.getElementById("studioAuthMessage");
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+  const key = username.toLowerCase();
+  const account = accounts[key];
+
+  if (!account) {
+    message.textContent = "Studio account not found in this browser. Sign up first.";
+    return;
+  }
+
+  const passwordHash = await studioHashPassword(password);
+
+  if (passwordHash !== account.passwordHash) {
+    message.textContent = "Incorrect password. Please try again.";
+    return;
+  }
+
+  studioSession = key;
+  localStorage.setItem("novia_studio_session", key);
+  document.getElementById("studioWelcome").textContent = "Welcome back, " + account.username + "!";
+  showPage("studioHome");
+}
+
+function studioLogOut() {
+  studioSession = "";
+  localStorage.removeItem("novia_studio_session");
+  setStudioAuthMode("login");
+  showPage("studioAuth");
+}
+
+window.openStudioAuth = openStudioAuth;
+window.setStudioAuthMode = setStudioAuthMode;
+window.studioSignUp = studioSignUp;
+window.studioLogIn = studioLogIn;
+window.studioLogOut = studioLogOut;
+
 // Start
 
 renderGames();
@@ -947,4 +1182,3 @@ updateProfile();
 
 </body>
 </html>
-
