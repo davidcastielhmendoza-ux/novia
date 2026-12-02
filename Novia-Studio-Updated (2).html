@@ -1,0 +1,1391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novia</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="shortcut icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#000000">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f2f2;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-weight: bold;
+}
+
+button:hover {
+  filter: brightness(0.94);
+}
+
+.topbar {
+  height: 54px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #222;
+}
+
+.search {
+  flex: 1;
+  max-width: 500px;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.top-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.top-actions button {
+  background: #eee;
+  color: #222;
+}
+
+#currency {
+  color: #218838;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+
+.sidebar {
+  width: 190px;
+  background: white;
+  border-right: 1px solid #ddd;
+  padding: 16px 10px;
+  flex-shrink: 0;
+}
+
+.nav {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #333;
+  margin-bottom: 4px;
+  padding: 13px;
+  font-size: 15px;
+}
+
+.nav.active {
+  background: #e8e8e8;
+}
+
+.nav:hover {
+  background: #f0f0f0;
+}
+
+.content {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 25px 0 14px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.game-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.game-thumb {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  color: white;
+  font-weight: bold;
+  background: #5b91d6;
+}
+
+.game-info {
+  padding: 12px;
+}
+
+.game-info h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.game-info p {
+  color: #777;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.play-btn {
+  width: 100%;
+  background: #00a2ff;
+  color: white;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+  max-width: 650px;
+}
+
+.avatar-preview {
+  width: 150px;
+  height: 180px;
+  background: #ddd;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.avatar-person {
+  width: 65px;
+  height: 100px;
+  position: relative;
+}
+
+.avatar-head {
+  width: 42px;
+  height: 42px;
+  background: #f0c7a5;
+  margin: auto;
+}
+
+.avatar-body {
+  width: 65px;
+  height: 45px;
+  background: #4e91ff;
+}
+
+.avatar-legs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.avatar-legs div {
+  width: 28px;
+  height: 28px;
+  background: #30384f;
+}
+
+.color-btn {
+  width: 35px;
+  height: 35px;
+  margin: 4px;
+  border: 2px solid white;
+  outline: 1px solid #aaa;
+  padding: 0;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+#username {
+  width: 260px;
+}
+
+#gameScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #87ceeb;
+  z-index: 20;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.game-top button {
+  pointer-events: auto;
+  background: #222d;
+  color: white;
+}
+
+.game-label {
+  background: #222d;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 5px;
+}
+
+#touchControls {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  justify-content: space-between;
+}
+
+#touchControls button {
+  background: #222b;
+  color: white;
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  font-size: 20px;
+  touch-action: none;
+}
+
+#touchJump {
+  width: 75px !important;
+  height: 75px !important;
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 62px;
+    padding: 8px 4px;
+  }
+
+  .nav {
+    text-align: center;
+    padding: 12px 2px;
+    font-size: 11px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .topbar {
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .search {
+    width: 100px;
+  }
+
+  .top-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  #touchControls {
+    display: flex;
+  }
+}
+
+.studio-menu-button{
+  display:block;width:100%;margin:0 0 12px;padding:9px 8px;
+  background:#1689e8;color:#fff;border-radius:4px;
+  font-size:13px;text-align:center;font-weight:bold;
+}
+.studio-menu-button:hover{background:#0877d1}
+.studio-auth-panel{max-width:430px}
+.studio-auth-panel input{width:100%;margin:6px 0 14px}
+.studio-auth-tabs{display:flex;gap:8px;border-bottom:1px solid #ddd;padding-bottom:10px}
+.studio-tab{background:#eee;color:#222;flex:1}
+.studio-tab.active{background:#1689e8;color:#fff}
+.studio-primary{background:#1689e8;color:#fff;margin:8px 6px 8px 0}
+.studio-message{min-height:20px;color:#b42318;font-size:14px}
+.studio-disclaimer{font-size:12px;color:#777;line-height:1.45;margin-top:18px}
+
+
+/* Novia Studio editor */
+.ns-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.ns-toolbar button{background:#1689e8;color:#fff;padding:9px 12px}
+.ns-toolbar button:hover{background:#0877d1}
+.ns-toolbar .ns-project-name{width:190px;max-width:100%;padding:9px;border:1px solid #bbb;border-radius:4px}
+.ns-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+.ns-viewport-wrap{min-width:0;background:#e8edf2;border:1px solid #c9d1d9;border-radius:5px;overflow:hidden}
+.ns-viewport-heading{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:#f8fafc;color:#555;font-size:12px}
+#nsCanvas{display:block;width:100%;height:auto;aspect-ratio:1000/650;touch-action:none;background:#e8edf2}
+.ns-sidebar{display:grid;gap:10px}
+.ns-panel{background:#fff;border:1px solid #ddd;border-radius:5px;padding:12px;min-width:0}
+.ns-panel h3{margin:0 0 10px;font-size:16px}
+.ns-explorer{display:grid;gap:5px;max-height:210px;overflow:auto}
+.ns-explorer button{width:100%;text-align:left;background:#f0f2f5;color:#222;padding:8px;font-size:13px}
+.ns-explorer button.selected{background:#d8ebff;outline:1px solid #1689e8}
+.ns-panel label{display:block;font-size:12px;color:#555;margin:8px 0}
+.ns-panel input{display:block;width:100%;min-width:0;margin-top:4px;padding:7px;border:1px solid #ccc;border-radius:4px}
+.ns-panel input[type=color]{height:35px;padding:2px}
+.ns-prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ns-status{font-size:12px;color:#666;line-height:1.4;min-height:30px}
+.ns-play-help{padding:9px;background:#fff3cd;color:#674d00;font-size:13px}
+@media(max-width:760px){.ns-editor-layout{grid-template-columns:1fr}.ns-sidebar{grid-template-columns:1fr 1fr}.ns-viewport-heading{font-size:10px}}
+@media(max-width:480px){.ns-sidebar{grid-template-columns:1fr}.ns-toolbar .ns-project-name{width:100%}}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">NOVIA</div>
+
+  <input
+    id="search"
+    class="search"
+    placeholder="Search experiences"
+  >
+
+  <div class="top-actions">
+    <button id="currency">N$ 0</button>
+    <button onclick="showPage('profile')">Profile</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <button class="studio-menu-button" onclick="openStudioAuth()">Novia Studio</button>
+    <button class="nav active" onclick="showPage('home')">Home</button>
+    <button class="nav" onclick="showPage('discover')">Discover</button>
+    <button class="nav" onclick="showPage('avatar')">Avatar</button>
+    <button class="nav" onclick="showPage('profile')">Profile</button>
+    <button class="nav" onclick="showPage('currencyPage')">Novia Robux</button>
+    <button class="nav" onclick="showPage('library')">Library</button>
+  </aside>
+
+  <main class="content">
+
+    <section id="home" class="section active">
+      <h1>Home</h1>
+      <p>Welcome to Novia. Discover experiences and play.</p>
+
+      <h2>Featured Experiences</h2>
+      <div class="game-grid" id="featured"></div>
+
+      <h2>Continue Playing</h2>
+      <div class="game-grid" id="recent"></div>
+    </section>
+
+    <section id="discover" class="section">
+      <h1>Discover</h1>
+      <p>Find an experience to play.</p>
+      <div class="game-grid" id="allGames"></div>
+    </section>
+
+    <section id="avatar" class="section">
+      <h1>Avatar</h1>
+
+      <div class="panel">
+        <div class="avatar-preview">
+          <div class="avatar-person">
+            <div class="avatar-head"></div>
+            <div class="avatar-body" id="avatarBody"></div>
+            <div class="avatar-legs">
+              <div></div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Body Color</h2>
+        <button class="color-btn" style="background:#4e91ff"
+          onclick="setAvatarColor('#4e91ff')"></button>
+        <button class="color-btn" style="background:#e85d5d"
+          onclick="setAvatarColor('#e85d5d')"></button>
+        <button class="color-btn" style="background:#58bd76"
+          onclick="setAvatarColor('#58bd76')"></button>
+        <button class="color-btn" style="background:#a875e8"
+          onclick="setAvatarColor('#a875e8')"></button>
+        <button class="color-btn" style="background:#f4c542"
+          onclick="setAvatarColor('#f4c542')"></button>
+
+        <p>Your avatar color is saved in this browser.</p>
+      </div>
+    </section>
+
+    <section id="profile" class="section">
+      <h1>Profile</h1>
+
+      <div class="panel">
+        <h2 id="profileName">Novia Player</h2>
+        <p>Novia member</p>
+
+        <label for="username">Display Name</label><br><br>
+        <input id="username" maxlength="20" placeholder="Your display name">
+        <button onclick="saveUsername()">Save</button>
+
+        <h2>Statistics</h2>
+        <p>Experiences played: <span id="playedCount">0</span></p>
+        <p>Coins collected: <span id="profileCoins">0</span></p>
+      </div>
+    </section>
+
+    <section id="currencyPage" class="section">
+      <h1>Novia Robux</h1>
+
+      <div class="panel">
+        <h2>Novia Currency</h2>
+        <p>Your local demo balance:</p>
+        <h1 id="currencyBalance">N$ 0</h1>
+        <p>
+          This is a demonstration balance stored in your browser.
+          It is not real Robux and cannot be used on Roblox.
+        </p>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <h1>Library</h1>
+      <p>Experiences you have played will appear here.</p>
+      <div class="game-grid" id="libraryGames"></div>
+    </section>
+
+    <section id="studioAuth" class="section">
+      <h1>Novia Studio</h1>
+      <div class="panel studio-auth-panel">
+        <div class="studio-auth-tabs">
+          <button id="studioSignUpTab" class="studio-tab active" onclick="setStudioAuthMode('signup')">Sign Up</button>
+          <button id="studioLoginTab" class="studio-tab" onclick="setStudioAuthMode('login')">Log In</button>
+        </div>
+
+        <div id="studioSignupForm">
+          <h2>Create a Studio Account</h2>
+          <p>Create an account to access Novia Studio and make experiences.</p>
+          <label for="studioSignupUsername">Username</label><br>
+          <input id="studioSignupUsername" maxlength="20" autocomplete="username" placeholder="Choose a username"><br>
+          <label for="studioSignupPassword">Password</label><br>
+          <input id="studioSignupPassword" type="password" autocomplete="new-password" placeholder="Create a password"><br>
+          <label for="studioSignupConfirm">Confirm password</label><br>
+          <input id="studioSignupConfirm" type="password" autocomplete="new-password" placeholder="Enter password again"><br>
+          <button class="studio-primary" onclick="studioSignUp()">Create Studio Account</button>
+        </div>
+
+        <div id="studioLoginForm" hidden>
+          <h2>Log In to Novia Studio</h2>
+          <p>Already have a Studio account? Log in here.</p>
+          <label for="studioLoginUsername">Username</label><br>
+          <input id="studioLoginUsername" maxlength="20" autocomplete="username" placeholder="Your Studio username"><br>
+          <label for="studioLoginPassword">Password</label><br>
+          <input id="studioLoginPassword" type="password" autocomplete="current-password" placeholder="Your password"><br>
+          <button class="studio-primary" onclick="studioLogIn()">Log In</button>
+        </div>
+        <p id="studioAuthMessage" class="studio-message" aria-live="polite"></p>
+        <p class="studio-disclaimer">This version stores Studio accounts only in this browser. Accounts will not sync across devices until Novia has an online server.</p>
+      </div>
+    </section>
+
+    <section id="studioHome" class="section">
+      <h1>Novia Studio</h1>
+      <div class="panel">
+        <h2 id="studioWelcome">Welcome to Novia Studio</h2>
+        <p>You are signed in to your Studio account.</p>
+        <button class="studio-primary" onclick="showPage('studioEditor')">Create a Game</button>
+        <button onclick="studioLogOut()">Log Out</button>
+      </div>
+    </section>
+
+    <section id="studioEditor" class="section">
+      <h1>Novia Studio</h1>
+      <div class="ns-toolbar">
+        <input id="nsProjectName" class="ns-project-name" value="My First Game" maxlength="40" aria-label="Project name">
+        <button onclick="nsNewProject()">New</button>
+        <button onclick="nsAddPart()">+ Part</button>
+        <button onclick="nsAddFloor()">+ Floor</button>
+        <button onclick="nsAddSpawn()">+ Spawn</button>
+        <button onclick="nsDuplicate()">Duplicate</button>
+        <button onclick="nsDelete()">Delete</button>
+        <button onclick="nsSave()">Save</button>
+        <button onclick="nsLoad()">Load</button>
+        <button id="nsPlayButton" onclick="nsTogglePlay()">Play Test</button>
+        <button onclick="showPage('studioHome')">Back</button>
+      </div>
+      <div class="ns-editor-layout">
+        <div class="ns-viewport-wrap">
+          <div class="ns-viewport-heading"><span id="nsModeLabel">BUILD MODE</span><span>Drag parts to move · Click to select</span></div>
+          <canvas id="nsCanvas" width="1000" height="650" aria-label="Novia Studio building workspace"></canvas>
+          <div id="nsPlayHelp" class="ns-play-help" hidden>Play Test: use WASD or arrow keys to move. Press Stop to edit again.</div>
+        </div>
+        <aside class="ns-sidebar">
+          <div class="ns-panel">
+            <h3>Explorer</h3>
+            <div id="nsExplorer" class="ns-explorer"></div>
+          </div>
+          <div class="ns-panel">
+            <h3>Properties</h3>
+            <label>Object name<input id="nsName" maxlength="32" oninput="nsProperty('name',this.value)"></label>
+            <label>Color<input id="nsColor" type="color" value="#4e91ff" onchange="nsProperty('color',this.value)"></label>
+            <div class="ns-prop-grid">
+              <label>X<input id="nsX" type="number" step="10" onchange="nsProperty('x',this.value)"></label>
+              <label>Y<input id="nsY" type="number" step="10" onchange="nsProperty('y',this.value)"></label>
+            </div>
+            <div class="ns-prop-grid">
+              <label>Width<input id="nsWidth" type="number" min="20" max="300" step="10" onchange="nsProperty('width',this.value)"></label>
+              <label>Depth<input id="nsDepth" type="number" min="20" max="300" step="10" onchange="nsProperty('depth',this.value)"></label>
+            </div>
+            <label>Height<input id="nsHeight" type="number" min="10" max="200" step="10" onchange="nsProperty('height',this.value)"></label>
+            <p id="nsStatus" class="ns-status" aria-live="polite">Create a part to start building.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="gameScreen">
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="game-top">
+    <div class="game-label" id="currentGameName">Novia Plaza</div>
+    <button onclick="leaveGame()">Leave Experience</button>
+  </div>
+
+  <div id="touchControls">
+    <div>
+      <button data-key="w">↑</button><br>
+      <button data-key="a">←</button>
+      <button data-key="s">↓</button>
+      <button data-key="d">→</button>
+    </div>
+
+    <button id="touchJump" data-key=" ">JUMP</button>
+  </div>
+</div>
+
+<script>
+const experiences = [
+  {
+    id: "plaza",
+    name: "Novia Plaza",
+    description: "Hang out in the Novia world.",
+    icon: "🏙️",
+    color: "#5595d8",
+    type: "plaza"
+  },
+  {
+    id: "bricktown",
+    name: "BrickTown",
+    description: "Explore a classic blocky town.",
+    icon: "🧱",
+    color: "#d78c55",
+    type: "town"
+  },
+  {
+    id: "skyworld",
+    name: "Sky World",
+    description: "Explore floating islands.",
+    icon: "☁️",
+    color: "#8a78d6",
+    type: "sky"
+  },
+  {
+    id: "speedrun",
+    name: "Speed Run",
+    description: "Try a simple platform challenge.",
+    icon: "🏁",
+    color: "#5bbd87",
+    type: "platform"
+  }
+];
+
+let saved = JSON.parse(
+  localStorage.getItem("novia_data") || "{}"
+);
+
+saved.name = saved.name || "Novia Player";
+saved.color = saved.color || "#4e91ff";
+saved.coins = saved.coins || 0;
+saved.played = saved.played || [];
+saved.recent = saved.recent || [];
+
+function saveData() {
+  localStorage.setItem("novia_data", JSON.stringify(saved));
+}
+
+function showPage(page) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+  if (page === "studioEditor" && typeof nsOpen === "function") nsOpen();
+
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const navButtons = document.querySelectorAll(".nav");
+
+  const pages = [
+    "home", "discover", "avatar",
+    "profile", "currencyPage", "library"
+  ];
+
+  const index = pages.indexOf(page);
+
+  if (index >= 0) {
+    navButtons[index].classList.add("active");
+  }
+}
+
+window.showPage = showPage;
+
+function createCard(game) {
+  return `
+    <div class="game-card">
+      <div class="game-thumb" style="background:${game.color}">
+        ${game.icon}
+      </div>
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <p>${game.description}</p>
+        <button class="play-btn" onclick="launchGame('${game.id}')">
+          Play
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderGames() {
+  document.getElementById("featured").innerHTML =
+    experiences.slice(0, 3).map(createCard).join("");
+
+  document.getElementById("allGames").innerHTML =
+    experiences.map(createCard).join("");
+
+  renderRecent();
+  renderLibrary();
+}
+
+function renderRecent() {
+  const recent = saved.recent
+    .map(id => experiences.find(game => game.id === id))
+    .filter(Boolean);
+
+  document.getElementById("recent").innerHTML =
+    recent.length
+      ? recent.map(createCard).join("")
+      : "<p>No recent experiences yet.</p>";
+}
+
+function renderLibrary() {
+  const library = saved.played
+    .map(id => experiences.find(game => game.id === id))
+    .filter(Boolean);
+
+  document.getElementById("libraryGames").innerHTML =
+    library.length
+      ? library.map(createCard).join("")
+      : "<p>Your library is empty.</p>";
+}
+
+function updateProfile() {
+  document.getElementById("profileName").textContent = saved.name;
+  document.getElementById("username").value = saved.name;
+  document.getElementById("playedCount").textContent = saved.played.length;
+  document.getElementById("profileCoins").textContent = saved.coins;
+
+  document.getElementById("currency").textContent =
+    "N$ " + saved.coins;
+
+  document.getElementById("currencyBalance").textContent =
+    "N$ " + saved.coins;
+
+  document.getElementById("avatarBody").style.background =
+    saved.color;
+}
+
+function saveUsername() {
+  const name = document.getElementById("username").value.trim();
+
+  if (!name) {
+    alert("Enter a display name.");
+    return;
+  }
+
+  saved.name = name.slice(0, 20);
+  saveData();
+  updateProfile();
+}
+
+window.saveUsername = saveUsername;
+
+function setAvatarColor(color) {
+  saved.color = color;
+  saveData();
+  updateProfile();
+}
+
+window.setAvatarColor = setAvatarColor;
+
+// Search
+
+document.getElementById("search").addEventListener("input", event => {
+  const query = event.target.value.toLowerCase();
+
+  const filtered = experiences.filter(game =>
+    game.name.toLowerCase().includes(query)
+  );
+
+  document.getElementById("allGames").innerHTML =
+    filtered.map(createCard).join("") ||
+    "<p>No experiences found.</p>";
+
+  showPage("discover");
+});
+
+// Game canvas
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let currentExperience = null;
+let gameRunning = false;
+
+const keys = {};
+
+const player = {
+  x: 0,
+  y: 0,
+  size: 30,
+  speed: 3,
+  jump: 0,
+  jumpSpeed: 0,
+  color: "#4e91ff"
+};
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+window.addEventListener("keydown", event => {
+  keys[event.key.toLowerCase()] = true;
+
+  if (event.code === "Space") {
+    event.preventDefault();
+  }
+});
+
+window.addEventListener("keyup", event => {
+  keys[event.key.toLowerCase()] = false;
+});
+
+document.querySelectorAll("[data-key]").forEach(button => {
+  const key = button.dataset.key;
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys[key] = true;
+  });
+
+  button.addEventListener("pointerup", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointerleave", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointercancel", () => {
+    keys[key] = false;
+  });
+});
+
+function launchGame(id) {
+  currentExperience = experiences.find(game => game.id === id);
+
+  if (!currentExperience) return;
+
+  if (!saved.played.includes(id)) {
+    saved.played.push(id);
+  }
+
+  saved.recent = [
+    id,
+    ...saved.recent.filter(item => item !== id)
+  ].slice(0, 6);
+
+  saveData();
+  updateProfile();
+  renderRecent();
+  renderLibrary();
+
+  player.x = 0;
+  player.y = 0;
+  player.jump = 0;
+  player.jumpSpeed = 0;
+  player.color = saved.color;
+
+  document.getElementById("currentGameName").textContent =
+    currentExperience.name;
+
+  document.getElementById("gameScreen").style.display = "block";
+
+  gameRunning = true;
+  requestAnimationFrame(gameLoop);
+}
+
+window.launchGame = launchGame;
+
+function leaveGame() {
+  gameRunning = false;
+  document.getElementById("gameScreen").style.display = "none";
+}
+
+window.leaveGame = leaveGame;
+
+function drawWorld() {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = currentExperience.color;
+  ctx.fillRect(0, 0, w, h);
+
+  const cameraX = player.x;
+  const cameraY = player.y;
+
+  // Ground
+
+  ctx.fillStyle = "#65a94f";
+  ctx.fillRect(0, h * 0.65, w, h * 0.35);
+
+  // Grid
+
+  ctx.strokeStyle = "#ffffff22";
+  ctx.lineWidth = 1;
+
+  for (let x = -w; x < w * 2; x += 60) {
+    const screenX = x - cameraX % 60;
+
+    ctx.beginPath();
+    ctx.moveTo(screenX, h * 0.65);
+    ctx.lineTo(screenX, h);
+    ctx.stroke();
+  }
+
+  // Buildings
+
+  for (let i = 0; i < 10; i++) {
+    const buildingX =
+      ((i * 250 - cameraX * 0.5) % (w + 300) + (w + 300)) %
+      (w + 300) - 150;
+
+    const buildingHeight = 100 + (i % 4) * 35;
+
+    ctx.fillStyle = i % 2 ? "#b8c5d6" : "#d8d8d8";
+
+    ctx.fillRect(
+      buildingX,
+      h * 0.65 - buildingHeight,
+      100,
+      buildingHeight
+    );
+
+    ctx.fillStyle = "#7db8e8";
+
+    for (let row = 0; row < 3; row++) {
+      ctx.fillRect(
+        buildingX + 15,
+        h * 0.65 - buildingHeight + 15 + row * 25,
+        20,
+        15
+      );
+
+      ctx.fillRect(
+        buildingX + 55,
+        h * 0.65 - buildingHeight + 15 + row * 25,
+        20,
+        15
+      );
+    }
+  }
+
+  // Other local characters
+
+  for (let i = 0; i < 5; i++) {
+    const npcX =
+      ((i * 180 - cameraX * 0.7) % (w + 100) + (w + 100)) %
+      (w + 100) - 50;
+
+    drawCharacter(
+      npcX,
+      h * 0.65 - 30,
+      ["#e85d5d", "#a875e8", "#f4c542", "#58bd76", "#4e91ff"][i],
+      "Player" + (i + 1)
+    );
+  }
+
+  // Player
+
+  drawCharacter(
+    w / 2,
+    h * 0.65 - 30 - player.jump,
+    player.color,
+    saved.name
+  );
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "center";
+
+  ctx.fillText(
+    currentExperience.name,
+    w / 2,
+    80
+  );
+
+  ctx.font = "14px Arial";
+
+  ctx.fillText(
+    "Use WASD or arrow keys to move",
+    w / 2,
+    105
+  );
+}
+
+function drawCharacter(x, y, color, name) {
+  ctx.fillStyle = "#f0c7a5";
+  ctx.fillRect(x - 12, y - 45, 24, 24);
+
+  ctx.fillStyle = color;
+  ctx.fillRect(x - 17, y - 21, 34, 30);
+
+  ctx.fillStyle = "#30384f";
+  ctx.fillRect(x - 15, y + 9, 12, 22);
+  ctx.fillRect(x + 3, y + 9, 12, 22);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "12px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(name, x, y - 52);
+}
+
+function gameLoop() {
+  if (!gameRunning) return;
+
+  const speed = player.speed;
+
+  if (keys["a"] || keys["arrowleft"]) {
+    player.x -= speed;
+  }
+
+  if (keys["d"] || keys["arrowright"]) {
+    player.x += speed;
+  }
+
+  if (keys["w"] || keys["arrowup"]) {
+    player.y -= speed;
+  }
+
+  if (keys["s"] || keys["arrowdown"]) {
+    player.y += speed;
+  }
+
+  if ((keys[" "] || keys["space"]) && player.jump === 0) {
+    player.jumpSpeed = 12;
+  }
+
+  if (player.jump > 0 || player.jumpSpeed > 0) {
+    player.jump += player.jumpSpeed;
+    player.jumpSpeed -= 0.6;
+
+    if (player.jump <= 0) {
+      player.jump = 0;
+      player.jumpSpeed = 0;
+    }
+  }
+
+  drawWorld();
+
+  requestAnimationFrame(gameLoop);
+}
+
+
+// Novia Studio account flow (browser-local account storage).
+let studioAuthMode = "signup";
+let studioSession = localStorage.getItem("novia_studio_session") || "";
+
+function openStudioAuth() {
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+  if (studioSession && accounts[studioSession]) {
+    showPage("studioHome");
+    document.getElementById("studioWelcome").textContent =
+      "Welcome, " + accounts[studioSession].username + "!";
+  } else {
+    studioSession = "";
+    localStorage.removeItem("novia_studio_session");
+    setStudioAuthMode("signup");
+    showPage("studioAuth");
+  }
+}
+
+function setStudioAuthMode(mode) {
+  studioAuthMode = mode;
+  document.getElementById("studioSignupForm").hidden = mode !== "signup";
+  document.getElementById("studioLoginForm").hidden = mode !== "login";
+  document.getElementById("studioSignUpTab").classList.toggle("active", mode === "signup");
+  document.getElementById("studioLoginTab").classList.toggle("active", mode === "login");
+  document.getElementById("studioAuthMessage").textContent = "";
+}
+
+function studioHashPassword(password) {
+  // A browser-local hash avoids saving the password as plain text.
+  // This is not a substitute for secure server-side authentication.
+  if (window.crypto && crypto.subtle && window.TextEncoder) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(password))
+      .then(buffer => Array.from(new Uint8Array(buffer))
+        .map(byte => byte.toString(16).padStart(2, "0")).join(""));
+  }
+  return Promise.resolve("local-" + btoa(unescape(encodeURIComponent(password))));
+}
+
+async function studioSignUp() {
+  const username = document.getElementById("studioSignupUsername").value.trim();
+  const password = document.getElementById("studioSignupPassword").value;
+  const confirm = document.getElementById("studioSignupConfirm").value;
+  const message = document.getElementById("studioAuthMessage");
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    message.textContent = "Username must be 3–20 characters and use only letters, numbers, or underscores.";
+    return;
+  }
+  if (password.length < 8) {
+    message.textContent = "Please use a password with at least 8 characters.";
+    return;
+  }
+  if (password !== confirm) {
+    message.textContent = "The passwords do not match.";
+    return;
+  }
+
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+  const key = username.toLowerCase();
+  if (accounts[key]) {
+    message.textContent = "That username already has a Studio account. Please log in.";
+    return;
+  }
+
+  const passwordHash = await studioHashPassword(password);
+  accounts[key] = { username, passwordHash, createdAt: new Date().toISOString() };
+  localStorage.setItem("novia_studio_accounts", JSON.stringify(accounts));
+  studioSession = key;
+  localStorage.setItem("novia_studio_session", key);
+  document.getElementById("studioWelcome").textContent = "Welcome, " + username + "!";
+  showPage("studioHome");
+}
+
+async function studioLogIn() {
+  const username = document.getElementById("studioLoginUsername").value.trim();
+  const password = document.getElementById("studioLoginPassword").value;
+  const message = document.getElementById("studioAuthMessage");
+  const accounts = JSON.parse(localStorage.getItem("novia_studio_accounts") || "{}");
+  const key = username.toLowerCase();
+  const account = accounts[key];
+
+  if (!account) {
+    message.textContent = "Studio account not found in this browser. Sign up first.";
+    return;
+  }
+  const passwordHash = await studioHashPassword(password);
+  if (passwordHash !== account.passwordHash) {
+    message.textContent = "Incorrect password. Please try again.";
+    return;
+  }
+
+  studioSession = key;
+  localStorage.setItem("novia_studio_session", key);
+  document.getElementById("studioWelcome").textContent = "Welcome back, " + account.username + "!";
+  showPage("studioHome");
+}
+
+function studioLogOut() {
+  studioSession = "";
+  localStorage.removeItem("novia_studio_session");
+  setStudioAuthMode("login");
+  showPage("studioAuth");
+}
+
+window.openStudioAuth = openStudioAuth;
+window.setStudioAuthMode = setStudioAuthMode;
+window.studioSignUp = studioSignUp;
+window.studioLogIn = studioLogIn;
+window.studioLogOut = studioLogOut;
+
+
+
+// Novia Studio: browser-based block world editor
+let nsObjects = [];
+let nsSelected = -1;
+let nsDragging = false;
+let nsPlayMode = false;
+let nsLastPointer = {x:0,y:0};
+let nsPlayer = {x:500,y:320};
+let nsKeys = Object.create(null);
+let nsAnimation = 0;
+
+function nsCanvas(){ return document.getElementById("nsCanvas"); }
+function nsContext(){ return nsCanvas().getContext("2d"); }
+function nsMessage(message){
+  const el=document.getElementById("nsStatus");
+  if(el) el.textContent=message;
+}
+function nsDefaultWorld(){
+  nsObjects = [
+    {name:"Base Floor",type:"Floor",x:500,y:360,width:760,depth:430,height:18,color:"#a8b6c4"},
+    {name:"Part 1",type:"Part",x:450,y:300,width:100,depth:100,height:70,color:"#4e91ff"},
+    {name:"Spawn Location",type:"Spawn",x:570,y:360,width:80,depth:80,height:12,color:"#35b86b"}
+  ];
+  nsSelected=1;
+}
+function nsNewProject(){
+  if(!confirm("Start a new project? Unsaved changes will be lost.")) return;
+  nsDefaultWorld();
+  document.getElementById("nsProjectName").value="My First Game";
+  nsPlayMode=false;
+  nsRefresh();
+  nsMessage("New project created.");
+}
+function nsAddPart(){
+  if(nsPlayMode)return;
+  nsObjects.push({name:"Part "+(nsObjects.filter(o=>o.type==="Part").length+1),type:"Part",x:500,y:300,width:80,depth:80,height:60,color:"#4e91ff"});
+  nsSelected=nsObjects.length-1;nsRefresh();nsMessage("Part added. Drag it to move it.");
+}
+function nsAddFloor(){
+  if(nsPlayMode)return;
+  nsObjects.push({name:"Floor "+(nsObjects.filter(o=>o.type==="Floor").length+1),type:"Floor",x:500,y:350,width:300,depth:200,height:15,color:"#a8b6c4"});
+  nsSelected=nsObjects.length-1;nsRefresh();nsMessage("Floor added.");
+}
+function nsAddSpawn(){
+  if(nsPlayMode)return;
+  nsObjects.push({name:"Spawn Location",type:"Spawn",x:500,y:300,width:80,depth:80,height:12,color:"#35b86b"});
+  nsSelected=nsObjects.length-1;nsRefresh();nsMessage("Spawn location added.");
+}
+function nsDelete(){
+  if(nsPlayMode||nsSelected<0)return;
+  nsObjects.splice(nsSelected,1);nsSelected=-1;nsRefresh();nsMessage("Object deleted.");
+}
+function nsDuplicate(){
+  if(nsPlayMode||nsSelected<0)return;
+  const obj={...nsObjects[nsSelected],x:nsObjects[nsSelected].x+35,y:nsObjects[nsSelected].y+35,name:nsObjects[nsSelected].name+" Copy"};
+  nsObjects.push(obj);nsSelected=nsObjects.length-1;nsRefresh();nsMessage("Object duplicated.");
+}
+function nsProperty(key,value){
+  const o=nsObjects[nsSelected];if(!o||nsPlayMode)return;
+  if(["x","y","width","depth","height"].includes(key)){
+    value=Number(value);
+    if(!Number.isFinite(value))return;
+    if(key==="width"||key==="depth")value=Math.max(20,Math.min(400,value));
+    if(key==="height")value=Math.max(10,Math.min(250,value));
+    if(key==="x")value=Math.max(0,Math.min(1000,value));
+    if(key==="y")value=Math.max(0,Math.min(650,value));
+  }
+  o[key]=value;nsDraw();nsExplorer();
+}
+function nsRefresh(){nsDraw();nsExplorer();nsProperties();}
+function nsExplorer(){
+  const box=document.getElementById("nsExplorer");if(!box)return;
+  box.replaceChildren();
+  nsObjects.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.textContent=(o.type==="Spawn"?"◉ ":o.type==="Floor"?"▤ ":"▦ ")+o.name;
+    if(i===nsSelected)b.classList.add("selected");
+    b.onclick=()=>{if(!nsPlayMode){nsSelected=i;nsRefresh();}};
+    box.appendChild(b);
+  });
+  if(!nsObjects.length){const p=document.createElement("p");p.className="ns-status";p.textContent="No objects yet.";box.appendChild(p);}
+}
+function nsProperties(){
+  const o=nsObjects[nsSelected];
+  const fields={nsName:o?.name||"",nsColor:o?.color||"#4e91ff",nsX:o?.x??"",nsY:o?.y??"",nsWidth:o?.width??"",nsDepth:o?.depth??"",nsHeight:o?.height??""};
+  Object.entries(fields).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v;});
+}
+function nsDraw(){
+  const canvas=nsCanvas();if(!canvas)return;
+  const c=nsContext();c.clearRect(0,0,1000,650);
+  c.fillStyle="#e8edf2";c.fillRect(0,0,1000,650);
+  c.strokeStyle="#d3dbe3";c.lineWidth=1;
+  for(let x=0;x<=1000;x+=25){c.beginPath();c.moveTo(x,0);c.lineTo(x,650);c.stroke();}
+  for(let y=0;y<=650;y+=25){c.beginPath();c.moveTo(0,y);c.lineTo(1000,y);c.stroke();}
+  // Draw low objects first so raised blocks appear in front.
+  nsObjects.map((o,i)=>({o,i})).sort((a,b)=>a.o.y+a.o.depth/2-(b.o.y+b.o.depth/2)).forEach(({o,i})=>{
+    const left=o.x-o.width/2,top=o.y-o.depth/2;
+    c.fillStyle="rgba(0,0,0,.13)";c.fillRect(left+5,top+o.height+5,o.width,o.depth);
+    c.fillStyle=o.color;c.fillRect(left,top-o.height,o.width,o.depth);
+    c.fillStyle="rgba(255,255,255,.18)";c.fillRect(left,top-o.height,o.width,Math.max(5,o.height*.18));
+    c.strokeStyle=i===nsSelected&&!nsPlayMode?"#17212b":"rgba(30,45,60,.55)";
+    c.lineWidth=i===nsSelected&&!nsPlayMode?4:1.5;c.strokeRect(left,top-o.height,o.width,o.depth+o.height);
+    c.fillStyle="#25313c";c.font="14px Arial";c.textAlign="center";c.fillText(o.name,o.x,o.y+o.depth/2+19);
+  });
+  if(nsPlayMode){
+    c.fillStyle="#f5b942";c.beginPath();c.arc(nsPlayer.x,nsPlayer.y,15,0,Math.PI*2);c.fill();
+    c.strokeStyle="#754f00";c.lineWidth=2;c.stroke();
+  }
+  c.textAlign="left";c.font="bold 14px Arial";c.fillStyle="#334155";
+  c.fillText(nsPlayMode?"PLAY TEST":"BUILD MODE",14,22);
+}
+function nsCoords(e){
+  const r=nsCanvas().getBoundingClientRect();
+  return {x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*650/r.height};
+}
+function nsPointerDown(e){
+  if(nsPlayMode)return;
+  const p=nsCoords(e);nsSelected=-1;
+  for(let i=nsObjects.length-1;i>=0;i--){
+    const o=nsObjects[i];
+    if(p.x>=o.x-o.width/2&&p.x<=o.x+o.width/2&&p.y>=o.y-o.depth/2-o.height&&p.y<=o.y+o.depth/2){
+      nsSelected=i;nsDragging=true;nsLastPointer=p;nsCanvas().setPointerCapture(e.pointerId);break;
+    }
+  }
+  nsRefresh();
+}
+function nsPointerMove(e){
+  if(!nsDragging||nsSelected<0||nsPlayMode)return;
+  const p=nsCoords(e),o=nsObjects[nsSelected];
+  o.x=Math.max(o.width/2,Math.min(1000-o.width/2,o.x+p.x-nsLastPointer.x));
+  o.y=Math.max(o.depth/2,Math.min(650-o.depth/2,o.y+p.y-nsLastPointer.y));
+  nsLastPointer=p;nsDraw();nsProperties();
+}
+function nsSave(){
+  if(!studioSession){nsMessage("Sign in to Novia Studio to save.");return;}
+  const project={name:document.getElementById("nsProjectName").value,objects:nsObjects};
+  try{localStorage.setItem("novia_builder_"+studioSession,JSON.stringify(project));nsMessage("Project saved in this browser.");}
+  catch(e){nsMessage("Could not save. Your browser storage may be full.");}
+}
+function nsLoad(){
+  if(!studioSession){nsMessage("Sign in to Novia Studio to load.");return;}
+  try{
+    const raw=localStorage.getItem("novia_builder_"+studioSession);
+    if(!raw){nsMessage("No saved project found for this account.");return;}
+    const project=JSON.parse(raw);
+    if(!project||!Array.isArray(project.objects))throw new Error("Invalid project");
+    nsObjects=project.objects;document.getElementById("nsProjectName").value=project.name||"My Game";
+    nsSelected=-1;nsPlayMode=false;nsRefresh();nsMessage("Project loaded.");
+  }catch(e){nsMessage("Could not load the saved project.");}
+}
+function nsTogglePlay(){
+  nsPlayMode=!nsPlayMode;
+  const btn=document.getElementById("nsPlayButton");
+  btn.textContent=nsPlayMode?"Stop":"Play Test";
+  document.getElementById("nsModeLabel").textContent=nsPlayMode?"PLAY TEST":"BUILD MODE";
+  document.getElementById("nsPlayHelp").hidden=!nsPlayMode;
+  if(nsPlayMode){
+    const spawn=nsObjects.find(o=>o.type==="Spawn");
+    nsPlayer={x:spawn?spawn.x:500,y:spawn?spawn.y:300};
+    nsMessage("Play Test started. Use WASD or arrow keys to move.");
+    nsGameStep();
+  }else{
+    cancelAnimationFrame(nsAnimation);nsMessage("Back in Build Mode.");nsDraw();
+  }
+}
+function nsGameStep(){
+  if(!nsPlayMode)return;
+  const speed=3;
+  if(nsKeys.ArrowLeft||nsKeys.a||nsKeys.A)nsPlayer.x-=speed;
+  if(nsKeys.ArrowRight||nsKeys.d||nsKeys.D)nsPlayer.x+=speed;
+  if(nsKeys.ArrowUp||nsKeys.w||nsKeys.W)nsPlayer.y-=speed;
+  if(nsKeys.ArrowDown||nsKeys.s||nsKeys.S)nsPlayer.y+=speed;
+  nsPlayer.x=Math.max(15,Math.min(985,nsPlayer.x));
+  nsPlayer.y=Math.max(15,Math.min(635,nsPlayer.y));
+  nsDraw();nsAnimation=requestAnimationFrame(nsGameStep);
+}
+function nsOpen(){
+  if(!nsCanvas().dataset.ready){
+    nsCanvas().addEventListener("pointerdown",nsPointerDown);
+    nsCanvas().addEventListener("pointermove",nsPointerMove);
+    nsCanvas().addEventListener("pointerup",()=>nsDragging=false);
+    nsCanvas().addEventListener("pointercancel",()=>nsDragging=false);
+    nsCanvas().dataset.ready="1";
+  }
+  if(!nsObjects.length)nsDefaultWorld();
+  nsRefresh();
+}
+window.addEventListener("keydown",e=>{nsKeys[e.key]=true;if(nsPlayMode&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();});
+window.addEventListener("keyup",e=>{nsKeys[e.key]=false;});
+window.addEventListener("blur",()=>{nsKeys=Object.create(null);});
+window.nsNewProject=nsNewProject;window.nsAddPart=nsAddPart;window.nsAddFloor=nsAddFloor;
+window.nsAddSpawn=nsAddSpawn;window.nsDuplicate=nsDuplicate;window.nsDelete=nsDelete;
+window.nsProperty=nsProperty;window.nsSave=nsSave;window.nsLoad=nsLoad;
+window.nsTogglePlay=nsTogglePlay;window.nsOpen=nsOpen;
+
+
+// Start
+
+renderGames();
+updateProfile();
+</script>
+
+</body>
+</html>
